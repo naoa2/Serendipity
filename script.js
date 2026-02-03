@@ -1,10 +1,23 @@
-let count = 0;
-const counterElement = document.getElementById('counter');
+let num1, num2, correctAns;
+let score = 0;
 
-function updateCounter() {
-    count += Math.floor(Math.random() * 10) + 1; // 1〜10をランダムに足す
-    counterElement.innerText = count.toLocaleString(); // カンマ区切りで表示
+// 新しい問題を作る関数
+function nextQuestion() {
+    num1 = Math.floor(Math.random() * 90) + 10; // 10〜99
+    num2 = Math.floor(Math.random() * 90) + 10; // 10〜99
+    correctAns = num1 + num2;
+    document.getElementById('question').innerText = `${num1} + ${num2} = ?`;
+    document.getElementById('answer').value = '';
 }
 
-// 0.1秒ごとに数字を増やす
-setInterval(updateCounter, 100);
+// 入力をチェックする
+document.getElementById('answer').addEventListener('input', (e) => {
+    if (parseInt(e.target.value) === correctAns) {
+        score++;
+        document.getElementById('count').innerText = score;
+        nextQuestion(); // 正解したらすぐ次の問題へ
+    }
+});
+
+// 最初の問題を表示
+nextQuestion();
