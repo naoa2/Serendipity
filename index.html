@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html>
-<head><title>無限足し算</title></head>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>無限足し算サイト</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 100px; background-color: #f0f0f0; }
+        #counter { font-size: 80px; color: #ff4500; font-weight: bold; }
+        p { color: #666; }
+    </style>
+</head>
 <body>
-  <h1>無限足し算サイト</h1>
-  <h2 id="num">0</h2>
-  <p>Ctrl + Shift + 2 で秘密の入り口が開く...</p>
-  <script src="script.js"></script>
+    <h1>現在の合計</h1>
+    <div id="counter">0</div>
+    <p>数字は増え続けます...</p>
+
+    <script src="script.js"></script>
 </body>
 </html>
